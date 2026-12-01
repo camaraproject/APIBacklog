@@ -57,7 +57,16 @@ This would enhance the Device Location scope without changing existing device-sp
 
 An initial implementation was developed and tested in the ENVELOPE Italian trial site, using an outdoor private 5G SA network with real smartphones and on-board units (OBUs).
 
-Supporting this capability requires access to device location observations for the requested time interval, including historical data, and appropriate access controls.
+In one of the use cases tested, a prototype of the proposed Devices in Area query was used to identify the vehicles located near a road accident.
+
+The geographical area was not predefined, but was dynamically determined based on the location of the accident. More specifically, the query defined a circular area centered on the accident location, with a radius corresponding to the relevance distance of the event.
+
+The location observations were provided directly by the involved devices. A position service on each device provides the GNSS position to a network service that exposes it through APIs inspired by the MEC Location API. The Devices in Area enabler consumes these APIs for retrieving the position information. This approach was chosen to obtain sufficiently accurate location information while relying on positioning data voluntarily shared by the participating users.
+
+The query also specified a past time interval, defined based on when the accident occurred, to identify which devices were present in the affected area during that time period.
+The current ENVELOPE specification supports queries over past time intervals by allowing the application to specify the start and end times of the requested interval. The API specification does not define a fixed limit on how far back in time a query can go. The actual availability of historical location information depends on how long the underlying Devices in Area enabler retains the collected device location observations.
+
+Both the accident location and its occurrence time were obtained from the information contained in a C-ITS/V2X Decentralized Environmental Notification Message (DENM) that was broadcast when the accident occurred.
 
 A CAMARA-aligned mechanism to determine the authorized device set and apply the relevant consent requirements remains to be defined and was not implemented in the research prototype.
 
