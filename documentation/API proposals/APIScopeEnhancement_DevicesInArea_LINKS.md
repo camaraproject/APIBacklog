@@ -68,7 +68,14 @@ The current ENVELOPE specification supports queries over past time intervals by 
 
 Both the accident location and its occurrence time were obtained from the information contained in a C-ITS/V2X Decentralized Environmental Notification Message (DENM) that was broadcast when the accident occurred.
 
-A CAMARA-aligned mechanism to determine the authorized device set and apply the relevant consent requirements remains to be defined and was not implemented in the research prototype.
+
+The proposed API assumes that a device group management mechanism is available for managing groups of devices associated with an application, together with the necessary authorization and consent mechanisms.
+
+As an example, a fleet management application managing a fleet of 100 connected vehicles would first use this mechanism to create and maintain a group containing the vehicles belonging to its fleet. The application would then use the proposed Devices in Area query to identify which vehicles from this group were detected within a specified geographical area and time interval. The API provider would retrieve the devices associated with the group and verify the necessary location access permissions. For example, if 15 of the 100 authorized vehicles were detected within the requested area, the query would return their identifiers, allowing the fleet management application to identify the corresponding vehicles.
+
+The identifiers returned by the query should be consistent with those used by the device group management mechanism, or allow the application to associate them with the corresponding devices. Possible identifiers could include network-related or application-specific device identifiers, depending on the adopted identification mechanism. In the ENVELOPE prototype, the identifiers returned by the query were the IP addresses of the devices. 
+
+The proposed group management integration and CAMARA-aligned multi-device authorization and consent mechanisms were not implemented in the ENVELOPE research prototype.
 
 ## Commercial viability
 
