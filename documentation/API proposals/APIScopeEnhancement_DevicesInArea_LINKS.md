@@ -68,14 +68,13 @@ The current ENVELOPE specification supports queries over past time intervals by 
 
 Both the accident location and its occurrence time were obtained from the information contained in a C-ITS/V2X Decentralized Environmental Notification Message (DENM) that was broadcast when the accident occurred.
 
+The proposed API requires a predefined set of devices that the application is authorized to query. The API provider must be able to determine the eligible devices and apply the relevant authorization and consent requirements.
 
-The proposed API assumes that a device group management mechanism is available for managing groups of devices associated with an application, together with the necessary authorization and consent mechanisms.
+As an example, a fleet management application managing 100 connected vehicles could have these vehicles associated with it through a group management mechanism. The application would then use the proposed API to identify which authorized vehicles were detected within a specified geographical area and time interval. For example, if 15 of the 100 authorized vehicles were detected within the requested area, the query would return their identifiers.
 
-As an example, a fleet management application managing a fleet of 100 connected vehicles would first use this mechanism to create and maintain a group containing the vehicles belonging to its fleet. The application would then use the proposed Devices in Area query to identify which vehicles from this group were detected within a specified geographical area and time interval. The API provider would retrieve the devices associated with the group and verify the necessary location access permissions. For example, if 15 of the 100 authorized vehicles were detected within the requested area, the query would return their identifiers, allowing the fleet management application to identify the corresponding vehicles.
+The identifiers returned by the query should allow the application to identify the corresponding devices. Possible identifiers could include network-related or application-specific device identifiers, depending on the adopted identification mechanism. In the ENVELOPE prototype, the identifiers returned were the IP addresses of the devices.
 
-The identifiers returned by the query should be consistent with those used by the device group management mechanism, or allow the application to associate them with the corresponding devices. Possible identifiers could include network-related or application-specific device identifiers, depending on the adopted identification mechanism. In the ENVELOPE prototype, the identifiers returned by the query were the IP addresses of the devices. 
-
-The proposed group management integration and CAMARA-aligned multi-device authorization and consent mechanisms were not implemented in the ENVELOPE research prototype.
+The integration with a common group management mechanism remains an open point to be aligned with Commonalities.
 
 ## Commercial viability
 
