@@ -1,0 +1,240 @@
+openapi: 3.0.3
+info:
+  title: Devices in Area API
+  version: 0.3.0
+  description: This API identifies which devices were present in a specified geographical area during a given time interval
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+servers:
+  - url: https://example.invalid/devices-in-area/v0.3
+    description: Example only.
+
+tags:
+  - name: Devices in Area
+paths:
+  /queries:
+    post:
+      tags:
+        - Devices in Area
+      operationId: queryDevicesInArea
+      summary: Query devices detected in an area
+      description: Returns devices detected in the area at least once during the requested interval, based on valid location observations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+            examples:
+              recentInterval:
+                summary: Devices detected in the area
+                value:
+                  area:
+                    areaType: CIRCLE
+                    center:
+                      latitude: 45.0703
+                      longitude: 7.6869
+                    radius: 500
+                  fromTime: '2026-12-03T10:00:00Z'
+                  toTime: '2026-12-03T10:05:00Z'
+                  maxAge: 10
+      responses:
+        '200':
+          description: Devices matching the query or an empty array if none match
+          content:
+            application/json:
+              schema:
+                type: array
+                uniqueItems: true
+                items:
+                  $ref: '#/components/schemas/DeviceInfo'
+              examples:
+                matchingDevices:
+                  summary: Two devices located in the area
+                  value:
+                    - ipv4Address:
+                        publicAddress: '10.10.0.15'
+                        privateAddress: '10.10.0.15'
+                    - ipv4Address:
+                        publicAddress: '10.10.0.27'
+                        privateAddress: '10.10.0.27'
+                noMatches:
+                  summary: No matching devices
+                  value: []
+        '400':
+          $ref: '#/components/responses/BadRequest400'
+        '401':
+          $ref: '#/components/responses/Unauthenticated401'
+        '403':
+          $ref: '#/components/responses/PermissionDenied403'
+        '429':
+          $ref: '#/components/responses/TooManyRequests429'
+        '500':
+          $ref: '#/components/responses/InternalServerError500'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable503'
+
+components:
+  schemas:
+    QueryRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - area
+        - fromTime
+        - toTime
+      properties:
+        area:
+          $ref: '#/components/schemas/Circle'
+        fromTime:
+          allOf:
+            - $ref: '#/components/schemas/DateTime'
+          description: Start of the interval (inclusive).
+        toTime:
+          allOf:
+            - $ref: '#/components/schemas/DateTime'
+          description: End of the interval (inclusive); must be after or equal to fromTime.
+        maxAge:
+          type: integer
+          minimum: 0
+          description: Maximum age of a location observation, in seconds, evaluated within the requested time interval
+          example: 10
+
+    DateTime:
+      type: string
+      format: date-time
+      maxLength: 64
+      description: RFC 3339 timestamp with time zone.
+      example: '2026-12-03T10:00:00Z'
+
+    Circle:
+      type: object
+      additionalProperties: false
+      required:
+        - areaType
+        - center
+        - radius
+      properties:
+        areaType:
+          type: string
+          enum:
+            - CIRCLE
+        center:
+          $ref: '#/components/schemas/Point'
+        radius:
+          type: number
+          minimum: 1
+          description: Radius in metres.
+          example: 500
+
+    Point:
+      type: object
+      additionalProperties: false
+      required:
+        - latitude
+        - longitude
+      properties:
+        latitude:
+          $ref: '#/components/schemas/Latitude'
+        longitude:
+          $ref: '#/components/schemas/Longitude'
+
+    Latitude:
+      type: number
+      format: double
+      minimum: -90
+      maximum: 90
+    Longitude:
+      type: number
+      format: double
+      minimum: -180
+      maximum: 180
+    DeviceInfo:
+      type: object
+      description: IPv4 associated with a matching observation.
+      required:
+        - ipv4Address
+      properties:
+        ipv4Address:
+          $ref: '#/components/schemas/DeviceIpv4Address'
+
+    DeviceIpv4Address:
+      type: object
+      description: IPv4 address fields compatible with CAMARA Commonalities.
+      properties:
+        publicAddress:
+          $ref: '#/components/schemas/SingleIpv4Address'
+        privateAddress:
+          $ref: '#/components/schemas/SingleIpv4Address'
+        publicPort:
+          $ref: '#/components/schemas/Port'
+      anyOf:
+        - required: [publicAddress, privateAddress]
+        - required: [publicAddress, publicPort]
+
+    SingleIpv4Address:
+      type: string
+      format: ipv4
+      maxLength: 15
+    Port:
+      type: integer
+      format: int32
+      minimum: 1
+      maximum: 65535
+    ErrorInfo:
+      type: object
+      required: [status, code, message]
+      properties:
+        status:
+          type: integer
+          format: int32
+          minimum: 100
+          maximum: 599
+        code:
+          type: string
+          maxLength: 96
+        message:
+          type: string
+          maxLength: 512
+  responses:
+    BadRequest400:
+      description: Invalid request or unsupported time interval.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          example:
+            status: 400
+            code: INVALID_ARGUMENT
+            message: The requested time interval is not supported.
+    Unauthenticated401:
+      description: Authentication required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    PermissionDenied403:
+      description: Not authorized.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    TooManyRequests429:
+      description: Rate limit exceeded.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    InternalServerError500:
+      description: Internal server error.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    ServiceUnavailable503:
+      description: Service unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
