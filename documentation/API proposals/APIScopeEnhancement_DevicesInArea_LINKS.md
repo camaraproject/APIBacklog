@@ -82,7 +82,7 @@ The ENVELOPE implementation is a research prototype. Commercial availability of 
 
 ## YAML code available?
 
-Yes, a draft OpenAPI specification is available for discussion. It is not yet a final CAMARA-compliant specification.
+Yes, a [draft OpenAPI specification](../SupportingDocuments/devices-in-area-api.yaml) is available for discussion. It is not yet a final CAMARA-compliant specification.
 
 ## Validated in lab/productive environments?
 
