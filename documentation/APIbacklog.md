@@ -1177,6 +1177,26 @@ This is a live doc that captures the status of all the APIs which have been form
       <td>N/A</td>
     </tr>
     <tr>
+      <th>(Scope Enhancement for DeviceLocation) Devices in Area query</th>
+      <td>LINKS Foundation*<div></div></td>
+      <td>
+        <a href="https://github.com/camaraproject/APIBacklog/issues/346">Template</a><div>2026/11/26</div>
+      </td>
+      <td><ul><li>Under backlog discussion</li></ul></td>
+      <td>N/A</td>
+      <td>N/A</td>
+    </tr>
+    <tr>
+      <th>MobileCallRouting API</th>
+      <td>Independent contributor*<div></div></td>
+      <td>
+        <a href="https://github.com/camaraproject/APIBacklog/issues/348">Template</a><div>2026/12/07</div>
+      </td>
+      <td><ul><li>Under backlog discussion</li></ul></td>
+      <td>N/A</td>
+      <td>N/A</td>
+    </tr>
+    <tr>
       <th>Consent and Measurement</th>
       <td>Centillion*<div>Centillion</div></td>
       <td>
